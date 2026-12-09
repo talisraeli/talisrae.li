@@ -39,7 +39,7 @@ const projects = (await getCollection("projects")).sort((a, b) => b.data.period.
               </dl>
               <div class="actions">
                 <a class="button default" href={`/projects/${id}`}>
-                  Read more
+                  View project details
                 </a>
                 {project.sourceCode && (
                   <a class="button" href={project.sourceCode} target="_blank" rel="noopener">
