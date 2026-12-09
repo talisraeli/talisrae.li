@@ -19,5 +19,7 @@ export default defineConfig({
       PUBLIC_NEGISHOT_WIDGET_CODE: envField.string({ context: "client", access: "public", optional: true }),
     },
   },
+  build: { inlineStylesheets: "auto" },
+  vite: { build: { minify: true, cssMinify: true } },
   integrations: [mdx({ processor: satteri({ features: { smartPunctuation: false } }) })],
 });
