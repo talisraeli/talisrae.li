@@ -19,7 +19,7 @@ const aboutRows = [
   },
   {
     label: "Looking for",
-    details: "An internship focused on backend or distributed cloud applications",
+    details: "A student position focused on backend or distributed cloud applications",
   },
 ];
 ---
@@ -41,7 +41,7 @@ const aboutRows = [
           <dd>
             <span class="status">
               <GreenLight />
-              Open to internships
+              Open to student positions
             </span>
           </dd>
         </dl>
@@ -169,6 +169,10 @@ const aboutRows = [
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
+
+        :global([data-theme="dark"]) & {
+          color: lightgreen;
+        }
       }
     }
   }
