@@ -6,7 +6,7 @@ import { menuBarData } from "./menuBarData";
 <PopupDialog id="shortcuts-dialog" title="Keyboard Shortcuts" width="420px">
   <div class="shortcuts-content">
     <section>
-      <h3>Menu Bar</h3>
+      <h2>Menu Bar</h2>
       <table>
         <tbody>
           {menuBarData.map((menu) => (
@@ -25,7 +25,7 @@ import { menuBarData } from "./menuBarData";
         : never;
       return (
         <section>
-          <h3>{menu.name} Menu</h3>
+          <h2>{menu.name} Menu</h2>
           <table>
             <tbody>
               {buttons.map((item) => (
@@ -54,7 +54,7 @@ import { menuBarData } from "./menuBarData";
     section {
       margin-bottom: 1rem;
 
-      h3 {
+      h2 {
         font-size: 0.82rem;
         font-weight: 600;
         margin: 0 0 0.4rem;

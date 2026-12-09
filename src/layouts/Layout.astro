@@ -67,14 +67,9 @@ const ogImage = await getImage({ src: profile, width: 600, format: "jpg" });
     <meta name="twitter:card" content="summary" />
 
     <!-- Apply saved theme before paint to prevent flash -->
+    <!-- prettier-ignore -->
     <script is:inline>
-      (function () {
-        const themeInLocalStorage = localStorage.getItem("theme");
-        const matchQueryList = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
-        const themeInMql = matchQueryList && matchQueryList.matches ? "light" : "dark";
-        const theme = themeInLocalStorage || themeInMql;
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
+      (()=>{const e=localStorage.getItem("theme"),t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",e||t)})();
     </script>
   </head>
   <body>

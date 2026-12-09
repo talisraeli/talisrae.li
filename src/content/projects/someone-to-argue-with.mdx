@@ -65,14 +65,14 @@ import chat from "../../assets/projects/someone-to-argue-with/chat.png";
 import homePage from "../../assets/projects/someone-to-argue-with/home-page.png";
 import devices from "../../assets/projects/someone-to-argue-with/devices.png";
 
-### Background
+## Background
 
 The platform is based on
 <a href="https://www.haaretz.co.il/captain/net/2014-08-11/ty-article/0000017f-e061-d38f-a57f-e6736bb10000" target="_blank" rel="noopener">"Someone to Argue With 2014"</a>,
 a website created by Eyal and Asaf Geva after Operation Protective Edge. It brought together people from both sides of
 the political spectrum and gave them an anonymous platform to express their views.
 
-### The 2022 Elections
+## The 2022 Elections
 
 Ahead of the November 2022 Knesset elections, Israel's fifth in three and a half years, I relaunched the website as an
 outlet for voters frustrated by yet another election campaign. I redesigned the user experience to modern standards and
@@ -86,7 +86,7 @@ abroad.
         alt="A Hebrew chat between a right-winger and a left-winger, each message labeled with the sender's side"
         caption="A conversation between two users before the 2022 elections."/>
 
-### Expansion and Rebranding
+## Expansion and Rebranding
 
 In 2023, I released a new and expanded version in partnership with Jonathan Rashi. I led research and development,
 while Jonathan led research and design. The platform was rebranded and redesigned, expanded beyond politics to soccer and
@@ -97,7 +97,7 @@ chosen topic. The new version also introduced live video chat and AI-based conte
         alt="The redesigned home page, with an avatar next to fields for a nickname, a text or video conversation, a gender and a topic, and a Google Play badge"
         caption="The home page after the 2023 rebranding."/>
 
-### Architecture
+## Architecture
 
 The platform consists of an ASP.NET Core backend and a React frontend. The backend exposes a SignalR hub for each
 topic, all derived from a single generic chat hub, so each new topic required only its own roles and matchmaking rules.
@@ -109,7 +109,7 @@ packaged for Android as a Trusted Web Activity and published on Google Play.
 The backend ran on Azure App Service, the frontend on Azure Static Web Apps and the database on Azure SQL Database, with
 deployments by GitHub Actions pipelines. I applied the SOLID principles throughout and used Dependabot to keep dependencies up to date.
 
-### Matchmaking
+## Matchmaking
 
 Each topic has its own matchmaker, which holds a waitlist of users looking for a conversation and evaluates it every
 second, and each applies its own pairing rules. In politics and religion, a user is paired with the first available user
@@ -118,14 +118,14 @@ paired with a supporter of a rival team in the same league. If no opponent is fo
 15 for religion and 10 for soccer), the user is paired with someone from the same side instead of waiting indefinitely.
 When a pair is formed, both users join a dedicated SignalR group and the conversation is saved to the database.
 
-### Real-Time Chat
+## Real-Time Chat
 
 Messages, GIFs and typing indicators are delivered instantly through SignalR. To keep conversations civil and the server
 stable, the hub enforces rate limits, caps message length, normalizes whitespace and accepts GIFs only from Tenor. When
 either user leaves, the conversation is closed and its full history is persisted, so it can later be viewed and shared
 through a unique link.
 
-### Video Chat
+## Video Chat
 
 Video conversations are peer-to-peer: the camera and microphone streams travel between the two browsers over WebRTC,
 using PeerJS, so the platform's own servers never carry video traffic. Once a match is formed, each browser registers
@@ -133,7 +133,7 @@ with PeerJS and sends its peer ID to the other user through the match's SignalR 
 places the call. When the tab is hidden, the opponent's video automatically switches to
 picture-in-picture, so the debate continues while the user browses elsewhere.
 
-### Moderation and Safety
+## Moderation and Safety
 
 Anonymous video chat with strangers requires strong safeguards, so moderation was built into the platform in several
 layers:
@@ -149,7 +149,7 @@ layers:
 4. **Enforcement:** connections from blocked IP addresses are rejected by the chat hubs before they can be matched with
    anyone.
 
-### In the Press
+## In the Press
 
 <blockquote>
   <p>
