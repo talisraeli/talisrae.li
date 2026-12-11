@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, intro, cover, coverAlt, sourceCode } = project.data;
+const { title, description, intro, cover, coverAlt, sourceCode, liveWebsite } = project.data;
 ---
 
 <Layout activeTab={Tabs.Projects} title={`${title} — Tal Israeli`} description={description}>
@@ -25,11 +25,18 @@ const { title, description, intro, cover, coverAlt, sourceCode } = project.data;
     <div class="content">
       <slot />
     </div>
-    {sourceCode && (
+    {(liveWebsite || sourceCode) && (
       <div class="actions">
-        <a class="button" href={sourceCode} target="_blank" rel="noopener">
-          Source code
-        </a>
+        {liveWebsite && (
+          <a class="button" href={liveWebsite} target="_blank" rel="noopener">
+            Live website
+          </a>
+        )}
+        {sourceCode && (
+          <a class="button" href={sourceCode} target="_blank" rel="noopener">
+            Source code
+          </a>
+        )}
       </div>
     )}
   </fieldset>

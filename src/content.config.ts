@@ -26,6 +26,7 @@ const projects = defineCollection({
         }),
       ),
       sourceCode: z.url().optional(),
+      liveWebsite: z.url().optional(),
     }),
 });
 

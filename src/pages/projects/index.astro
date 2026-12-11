@@ -41,6 +41,11 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
                 <a class="button default" href={`/projects/${id}`}>
                   View project details
                 </a>
+                {project.liveWebsite && (
+                  <a class="button" href={project.liveWebsite} target="_blank" rel="noopener">
+                    Live website
+                  </a>
+                )}
                 {project.sourceCode && (
                   <a class="button" href={project.sourceCode} target="_blank" rel="noopener">
                     Source code
