@@ -1,0 +1,97 @@
+---
+title: Video Games
+description: >-
+  Video games Tal Israeli built in the Unity game engine during Ludum Dare game jams, where each game is designed,
+  built and submitted within 72 hours, alone or with teams of developers and artists from around the world.
+summary: >-
+  Three games I built in the Unity game engine during Ludum Dare game jams, each designed, programmed and submitted
+  within 72 hours, alone or with developers and artists from around the world.
+period: 2017–2018
+order: 5
+technologies:
+  - Unity
+  - Blender
+  - MySQL
+  - Aseprite
+  - Photoshop
+  - GitHub
+intro: >-
+  Ludum Dare is a game jam: participants have 72 hours to come up with a game that matches the event's theme, design
+  it, program it and submit it, and then they rate each other's games. I took part in three Ludum Dare events, first on
+  my own and then with teams of programmers, artists and an audio engineer, for the challenge of using many skills at
+  once in very little time. Along the way, I learned to develop as part of a team, to think creatively, and a lot about
+  game development.
+cover: ../../assets/projects/video-games/presentation.jpg
+coverAlt: Three of the games on a laptop, a monitor and a second laptop
+details:
+  - area: Events
+    details: Ludum Dare 40, 41 and 42.
+  - area: Games
+    details: AdBlock Doesn't Work, Tower Deck Furenzy and Who Z For Dinner.
+  - area: Teams
+    details: >-
+      One game on my own, and two with teams of up to six people, coordinated over Discord and GitHub branches.
+  - area: Technologies
+    details: Unity, Blender, MySQL, Aseprite, Adobe Photoshop, Adobe Premiere Pro, GitHub, Discord.
+---
+
+import Figure from "../../components/Figure.astro";
+import ProjectDetails from "../../components/ProjectDetails.astro";
+import adblock from "../../assets/projects/video-games/adblock-doesnt-work.jpg";
+import towerDeck from "../../assets/projects/video-games/tower-deck-furenzy.jpg";
+import whoZ from "../../assets/projects/video-games/who-z-for-dinner.jpg";
+
+## AdBlock Doesn't Work
+
+My first Ludum Dare was
+<a href="https://ldjam.com/events/ludum-dare/40" target="_blank" rel="noopener">Ludum Dare 40</a>, whose theme was "The
+more you have, the worse it is". My idea came from a real-life annoyance: an ad blocker that stops working while you're
+trying to watch videos online. The game opens with an intro video that explains the goal, then the videos start playing
+and ads pop up, and the player closes them to earn points until the video ends.
+
+I developed the game on my own, with help from Ofek Ben Shitrit on the ad designs. I built it in Unity, made the
+graphics in Aseprite and Adobe Photoshop, edited the intro video in Adobe Premiere Pro and used GitHub for version
+control.
+
+<Figure src={adblock}
+        width={554}
+        alt="Pop-up ads covering an online video"
+        caption="Ads pop up while you try to watch an online video."/>
+
+## Tower Deck Furenzy
+
+For <a href="https://ldjam.com/events/ludum-dare/41" target="_blank" rel="noopener">Ludum Dare 41</a>, whose theme was
+"Combine 2 Incompatible Genres", I worked with other people on a game for the first time: three programmers (Seanharrs,
+Sagar Patel and me), two artists (Akusan and zZAPp) and an audio engineer (Trefle). We combined a tower defense game with
+a card game. At the start of each wave, the player gets a hand of cards and uses them to place towers in the form of
+animals, upgrade them and defeat the angry animals, such as a tiger, that try to hurt them.
+
+We communicated over Discord throughout the jam and worked together in one GitHub repository on separate branches. I
+learned a lot about developing together with other programmers and designers, along with new Unity features and game
+design.
+
+<Figure src={towerDeck}
+        width={554}
+        alt="A tower defense map with a hand of animal cards at the bottom"
+        caption="The player uses the cards in their hand to defeat the angry animals."/>
+
+## Who Z For Dinner
+
+The theme of <a href="https://ldjam.com/events/ludum-dare/42" target="_blank" rel="noopener">Ludum Dare 42</a> was
+"Running out of space". I teamed up with two artists, Leida and Akusan, and was responsible for the programming. The
+game is a survival game against zombies on a small platform made of tiles, and each time a zombie touches you, a tile
+falls. The one rule is to stay on the platform. The longer you survive and the more zombies and bosses you kill, the
+higher your score, which goes to a global leaderboard under your name.
+
+I built the game in Unity, with 3D models made in Blender and the leaderboard stored in MySQL.
+
+<Figure src={whoZ}
+        width={554}
+        alt="A player shooting zombies on a platform of floor tiles"
+        caption="The player shoots the zombies to defend themselves and avoid falling."/>
+
+## Play the Games
+
+All three games can be played on <a href="https://talisraeli.itch.io" target="_blank" rel="noopener">my itch.io page</a>.
+
+<ProjectDetails details={frontmatter.details}/>
