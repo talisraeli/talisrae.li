@@ -12,6 +12,8 @@ const projects = defineCollection({
       // Shown in the project list.
       summary: z.string(),
       period: z.string(),
+      // Position in the project list, lowest first.
+      order: z.number().int(),
       technologies: z.array(z.string()),
       // Shown at the top of the project page, next to the cover image.
       intro: z.string(),
