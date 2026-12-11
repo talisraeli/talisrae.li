@@ -21,5 +21,11 @@ export default defineConfig({
   },
   build: { inlineStylesheets: "auto" },
   vite: { build: { minify: true, cssMinify: true } },
-  integrations: [mdx({ processor: satteri({ features: { smartPunctuation: false } }) })],
+  integrations: [
+    mdx({
+      processor: satteri({ features: { smartPunctuation: false } }),
+      // Visual Studio's light and dark colors, switched with the site's theme by the code block styles in ProjectLayout.
+      shikiConfig: { themes: { light: "light-plus", dark: "dark-plus" }, defaultColor: false },
+    }),
+  ],
 });

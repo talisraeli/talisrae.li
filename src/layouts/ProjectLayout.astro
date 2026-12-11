@@ -115,6 +115,36 @@ const { title, description, intro, cover, coverAlt, sourceCode, liveWebsite } = 
       font-weight: 600;
       text-align: end;
     }
+
+    // Like a WPF TextBox in the Aero theme, holding code colored as in Visual Studio's editor: square corners, a
+    // border that's darker at the top, and Consolas. The colors come from Shiki's --shiki-light and --shiki-dark.
+    :global(pre.astro-code) {
+      margin: 0.5rem 0 0;
+      padding: 0.4rem 0.6rem;
+      overflow-x: auto;
+      border: 1px solid;
+      border-color: #abadb3 #e2e3ea #e3e9ef;
+      border-radius: 0;
+      background-color: var(--shiki-light-bg);
+      color: var(--shiki-light);
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    :global(pre.astro-code span) {
+      color: var(--shiki-light);
+    }
+  }
+
+  :global([data-theme="dark"]) .content :global(pre.astro-code) {
+    border-color: var(--window-border);
+    background-color: var(--shiki-dark-bg);
+    color: var(--shiki-dark);
+  }
+
+  :global([data-theme="dark"]) .content :global(pre.astro-code span) {
+    color: var(--shiki-dark);
   }
 
   :global([data-theme="dark"]) .content :global(blockquote) {
