@@ -1,0 +1,91 @@
+---
+title: C#++
+description: >-
+  C#++ is an open-source .NET 11 library by Tal Israeli. Its NuGet package, Cspp.Results, is a Result type built on C#
+  union types, with Roslyn analyzers that turn API misuse into compile errors.
+summary: >-
+  An open-source .NET 11 library published on NuGet. Its Result type, built on C# union types, returns success or
+  failure without exceptions. In benchmarks against the most popular result libraries it is tied for the fastest.
+period: 2026–Present
+order: 2
+technologies:
+  - C#
+  - .NET 11
+  - Roslyn analyzers
+  - NUnit
+  - BenchmarkDotNet
+  - GitHub Actions
+intro: >-
+  Small building blocks that extend C# with patterns found in other languages. The first, Cspp.Results, is a Result
+  type for returning success or failure without throwing exceptions, built on the union types of C# 15. It is
+  published on NuGet, targets .NET 11, and ships with Roslyn analyzers that turn misuse of its API into compile errors.
+cover: ../../assets/projects/csharp-plus-plus/presentation.png
+coverAlt: A C# code sample that parses a number into a Result, matches it with a switch and chains Bind and Map
+details:
+  - area: Package
+    details: Cspp.Results on NuGet, for .NET 11 (net11.0), installed with dotnet add package Cspp.Results.
+  - area: Result type
+    details: >-
+      A union of a value and a Failure with a code and a message, read with pattern matching or chained with Map,
+      Bind, Match and GetValueOrDefault.
+  - area: Analyzers
+    details: >-
+      Three Roslyn analyzers, CSPP0001 to CSPP0003, report misuse such as Result<Failure> as compile errors. They
+      ship inside the package.
+  - area: Performance
+    details: >-
+      Tied for the fastest of the libraries compared, with no allocations on success, and failures handled about 60 to
+      70 times faster than with exceptions.
+  - area: Technologies
+    details: C# 15 union types, .NET 11, Roslyn analyzers, NUnit, BenchmarkDotNet, Claude Code.
+  - area: Deployment
+    details: Built and tested in GitHub Actions, and published to NuGet when a version is tagged.
+sourceCode: https://github.com/talisraeli/csharp-plus-plus
+---
+
+import ProjectDetails from "../../components/ProjectDetails.astro";
+
+## Background
+
+C# 15, released with .NET 11, introduced union types: a type whose value is exactly one of a fixed set of types, which
+the compiler can check with pattern matching. C#++ uses them to bring patterns from other languages to C#, starting
+with the Result type that languages such as Rust and F# use to return errors as values instead of throwing exceptions.
+
+The package is published on <a href="https://www.nuget.org/packages/Cspp.Results" target="_blank" rel="noopener">NuGet</a>.
+
+## The Result Type
+
+A method that can fail returns a `Result<T>`, which holds either a value of type `T` or a `Failure` with a code and a
+message. Both convert implicitly, so a method returns the value or the failure directly. The caller reads the outcome
+with a `switch` that the compiler checks, or chains further steps with `Bind` and `Map`, and a failure from any step
+passes through the rest of the chain unchanged:
+
+```csharp
+Result<int> Parse(string text) =>
+    int.TryParse(text, out int value)
+        ? value
+        : new Failure("Parse.Invalid", $"'{text}' is not a number.");
+
+string message = Parse("42") switch
+{
+    int value => $"Parsed {value}",
+    Failure failure => $"{failure.Code}: {failure.Error}",
+};
+```
+
+## Analyzers
+
+Some mistakes compile but make no sense, such as a `Result<Failure>`, whose success value would itself be a failure.
+The package includes Roslyn analyzers that report these as compile errors, so they are caught in the editor rather
+than at run time.
+
+## Benchmarks
+
+I benchmarked the library with BenchmarkDotNet against FluentResults, ErrorOr, CSharpFunctionalExtensions, OneOf,
+Ardalis.Result and plain exceptions, with each library written in its own idiomatic style. In a pipeline that parses,
+validates, maps and reads the outcome, Cspp.Results is tied for the fastest on every path, allocates nothing on
+success, and handles a failure about 60 to 70 times faster than throwing and catching an exception. The full results
+are in the repository's
+<a href="https://github.com/talisraeli/csharp-plus-plus/blob/main/docs/benchmarks.md" target="_blank" rel="noopener">benchmarks document</a>.
+
+<ProjectDetails details={frontmatter.details}/>

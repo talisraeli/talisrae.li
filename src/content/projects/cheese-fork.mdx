@@ -1,0 +1,80 @@
+---
+title: CheeseFork²
+description: >-
+  CheeseFork² is a course scheduler for Technion students, maintained by Tal Israeli, with a public REST API on
+  Firebase Functions, an iCalendar feed that keeps calendar apps in sync, and Hebrew, English and Arabic interfaces.
+summary: >-
+  A course scheduling web app for Technion students, based on the original CheeseFork. I added a public REST API with
+  per-user API keys, a calendar feed that keeps Outlook in sync with the schedule, and multi-language support.
+period: 2026–Present
+order: 3
+technologies:
+  - TypeScript
+  - Node.js
+  - Firebase
+  - Azure
+  - GitHub Actions
+intro: >-
+  A web app that helps Technion students build their semester schedule: choose courses, pick lectures and tutorials on
+  a weekly calendar, and see the exam dates and course histograms. It is based on CheeseFork, created by Michael
+  Maltsev, which I now maintain as CheeseFork². I added a public REST API, a calendar feed that stays in sync with the
+  schedule, and more ways to customize the schedule and the interface.
+cover: ../../assets/projects/cheese-fork/presentation.png
+coverAlt: A weekly schedule with lectures and tutorials of three courses, and the list of chosen courses beside it
+details:
+  - area: Scheduling
+    details: >-
+      Course search, a weekly calendar of lectures and tutorials, exam dates and the study days between them, and
+      alternative schedules in layers.
+  - area: API
+    details: >-
+      A public REST API on Firebase Functions with per-user API keys, stored only as SHA-256 hashes, and a limit of 60
+      requests per minute per user.
+  - area: Calendar sync
+    details: >-
+      A per-user iCalendar feed for Outlook, Google Calendar and Apple Calendar, uploaded again shortly after the
+      schedule changes.
+  - area: Languages
+    details: Hebrew, English and Arabic interfaces, with English course names and descriptions from the Technion's catalog.
+  - area: Technologies
+    details: TypeScript, Node.js, Firebase (Functions, Hosting, Storage), Vite+, Vitest, Claude Code.
+  - area: Deployment
+    details: >-
+      Azure Static Web Apps, with a preview for each pull request, deployed by GitHub Actions, which also update the
+      course data on a schedule.
+sourceCode: https://github.com/talisraeli/cheese-fork
+liveWebsite: https://cf.talisrae.li/
+---
+
+import ProjectDetails from "../../components/ProjectDetails.astro";
+
+## Background
+
+CheeseFork was created by
+<a href="https://github.com/michael-maltsev/cheese-fork" target="_blank" rel="noopener">Michael Maltsev</a>. CheeseFork²
+is my continuation of it, licensed under the GNU GPL v3 like the original, and live at
+<a href="https://cf.talisrae.li/" target="_blank" rel="noopener">cf.talisrae.li</a>.
+
+## Public API
+
+Signed-in users can create a personal API key and use it to view and change their schedule from scripts and other
+apps, such as an AI assistant: add and remove courses, choose lessons, set colors and manage custom events. The API runs
+as Firebase Cloud Functions, and changes show up immediately in any open CheeseFork² tab.
+
+Each key is shown only once, when it is created. Only its SHA-256 hash is stored, never the key itself. Each user can make up to 60 requests per minute, and responses report the remaining quota in standard
+rate-limit headers.
+
+## Calendar Sync
+
+A signed-in user can subscribe to their schedule from Outlook or another calendar app through a personal iCalendar
+link, which includes their lessons, exam dates and custom events. Once the calendar has been exported, it stays up to
+date: shortly after the schedule changes, including changes made through the API, the file is uploaded again, and a
+fingerprint of its events skips uploads when nothing has changed.
+
+## Languages and Customization
+
+The interface is available in Hebrew, English and Arabic, with right-to-left layouts for Hebrew and Arabic. In English,
+course names, descriptions and staff names come from the English text of the Technion's catalog, which a weekly
+workflow updates. Students can also keep alternative schedules in layers and choose their own course colors.
+
+<ProjectDetails details={frontmatter.details}/>

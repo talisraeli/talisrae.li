@@ -4,8 +4,8 @@ import { Tabs } from "../../layouts/tabs/tabs.ts";
 import Image from "astro/components/Image.astro";
 import { getCollection } from "astro:content";
 
-// Newest first. Periods start with a four-digit year, so comparing them as strings orders them by start year.
-const projects = (await getCollection("projects")).sort((a, b) => b.data.period.localeCompare(a.data.period));
+// In the order set by each project's `order` field, as on the resume.
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout activeTab={Tabs.Projects}>
@@ -41,6 +41,11 @@ const projects = (await getCollection("projects")).sort((a, b) => b.data.period.
                 <a class="button default" href={`/projects/${id}`}>
                   View project details
                 </a>
+                {project.liveWebsite && (
+                  <a class="button" href={project.liveWebsite} target="_blank" rel="noopener">
+                    Live website
+                  </a>
+                )}
                 {project.sourceCode && (
                   <a class="button" href={project.sourceCode} target="_blank" rel="noopener">
                     Source code

@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, intro, cover, coverAlt, sourceCode } = project.data;
+const { title, description, intro, cover, coverAlt, sourceCode, liveWebsite } = project.data;
 ---
 
 <Layout activeTab={Tabs.Projects} title={`${title} — Tal Israeli`} description={description}>
@@ -25,11 +25,18 @@ const { title, description, intro, cover, coverAlt, sourceCode } = project.data;
     <div class="content">
       <slot />
     </div>
-    {sourceCode && (
+    {(liveWebsite || sourceCode) && (
       <div class="actions">
-        <a class="button" href={sourceCode} target="_blank" rel="noopener">
-          Source code
-        </a>
+        {liveWebsite && (
+          <a class="button" href={liveWebsite} target="_blank" rel="noopener">
+            Live website
+          </a>
+        )}
+        {sourceCode && (
+          <a class="button" href={sourceCode} target="_blank" rel="noopener">
+            Source code
+          </a>
+        )}
       </div>
     )}
   </fieldset>
@@ -108,6 +115,36 @@ const { title, description, intro, cover, coverAlt, sourceCode } = project.data;
       font-weight: 600;
       text-align: end;
     }
+
+    // Like a WPF TextBox in the Aero theme, holding code colored as in Visual Studio's editor: square corners, a
+    // border that's darker at the top, and Consolas. The colors come from Shiki's --shiki-light and --shiki-dark.
+    :global(pre.astro-code) {
+      margin: 0.5rem 0 0;
+      padding: 0.4rem 0.6rem;
+      overflow-x: auto;
+      border: 1px solid;
+      border-color: #abadb3 #e2e3ea #e3e9ef;
+      border-radius: 0;
+      background-color: var(--shiki-light-bg);
+      color: var(--shiki-light);
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    :global(pre.astro-code span) {
+      color: var(--shiki-light);
+    }
+  }
+
+  :global([data-theme="dark"]) .content :global(pre.astro-code) {
+    border-color: var(--window-border);
+    background-color: var(--shiki-dark-bg);
+    color: var(--shiki-dark);
+  }
+
+  :global([data-theme="dark"]) .content :global(pre.astro-code span) {
+    color: var(--shiki-dark);
   }
 
   :global([data-theme="dark"]) .content :global(blockquote) {
