@@ -139,6 +139,9 @@ const ogImage = { src: "/og-cover.png", width: 1200, height: 630 };
   }
 
   fieldset {
+    /* Browsers give a fieldset a minimum width of its widest content, so a long code line would widen the page on
+       phones instead of scrolling inside its own box. */
+    min-inline-size: 0;
     border: var(--window-border) 1px solid;
     border-radius: 0.25rem;
     padding: 1rem;
