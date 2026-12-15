@@ -33,8 +33,12 @@ import { menuBarData } from "./menuBarData";
   // --- Theme management ---
   function setTheme(theme: string) {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
     updateThemeCheckmarks(theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage is blocked (e.g. all cookies blocked): the theme still applies to this page view.
+    }
   }
 
   function updateThemeCheckmarks(theme: string) {

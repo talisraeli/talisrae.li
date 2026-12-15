@@ -83,7 +83,7 @@ const ogImage = { src: "/og-cover.png", width: 1200, height: 630 };
     <!-- Apply saved theme before paint to prevent flash -->
     <!-- prettier-ignore -->
     <script is:inline>
-      (()=>{const e=localStorage.getItem("theme"),t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",e||t)})();
+      (()=>{let e=null;try{e=localStorage.getItem("theme")}catch{}const t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",e||t)})();
     </script>
   </head>
   <body>
