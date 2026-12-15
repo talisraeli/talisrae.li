@@ -83,11 +83,11 @@ const hasCheckboxes = items.some((item) => item !== "Divider" && item.type === "
     // Don't handle menu shortcuts when a dialog is open
     if (document.querySelector("dialog[open]")) return;
 
-    // Alt+letter to open menus
+    // Alt+letter to open menus. Matched by the physical key (e.code), because on macOS Option+V types "√" in e.key,
+    // and other keyboard layouts change e.key too.
     if (e.altKey && !e.ctrlKey && !e.shiftKey) {
-      const key = e.key.toLowerCase();
       menus.forEach((menu) => {
-        if (menu.dataset.shortcutKey === key) {
+        if (e.code === `Key${menu.dataset.shortcutKey?.toUpperCase()}`) {
           e.preventDefault();
           menus.forEach((m) => m.removeAttribute("open"));
           menu.setAttribute("open", "");
@@ -100,11 +100,10 @@ const hasCheckboxes = items.some((item) => item !== "Divider" && item.type === "
     if (anyOpen && !e.altKey && !e.ctrlKey && !e.shiftKey && e.key.length === 1) {
       const openMenu = document.querySelector(".menu-bar-item[open]");
       if (openMenu) {
-        const key = e.key.toLowerCase();
         const buttons = openMenu.querySelectorAll(".dropdown button");
         for (const btn of buttons) {
           const accessKey = btn.querySelector(".access-key");
-          if (accessKey && accessKey.textContent?.toLowerCase() === key) {
+          if (accessKey && e.code === `Key${accessKey.textContent?.toUpperCase()}`) {
             e.preventDefault();
             (btn as HTMLButtonElement).click();
             break;
