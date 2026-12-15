@@ -54,6 +54,9 @@ const { id, title, width = "400px" } = Astro.props;
     }
 
     .dialog-window {
+      // The width prop is the size on wide screens. On phones the window shrinks to fit the dialog instead.
+      max-width: 100%;
+      box-sizing: border-box;
       background: var(--window-bg);
       border: 1px solid var(--window-border);
       border-radius: 0.5rem;

@@ -23,6 +23,9 @@ import { menuBarData } from "./menuBarData";
   </div>
 </header>
 
+<!-- Short confirmations, like "Link copied", read out by screen readers too -->
+<div class="toast" role="status" aria-live="polite" hidden></div>
+
 <!-- Popup dialogs -->
 <KeyboardShortcutsPopup />
 <AboutPopup />
@@ -71,36 +74,65 @@ import { menuBarData } from "./menuBarData";
     }
   }
 
+  // --- Sharing and links ---
+  const toast = document.querySelector<HTMLElement>(".toast")!;
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function showToast(message: string) {
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.hidden = true), 2000);
+  }
+
+  async function copyUrl() {
+    try {
+      await navigator.clipboard.writeText(SITE_URL);
+      showToast("Link copied");
+    } catch {
+      showToast(`Couldn't copy the link. It's ${SITE_URL}`);
+    }
+  }
+
+  async function shareOther() {
+    // Browsers without the Web Share API (like desktop Firefox) get the link copied instead.
+    if (!("share" in navigator)) return copyUrl();
+    try {
+      await navigator.share({ url: SITE_URL, title: "Tal Israeli's Portfolio" });
+    } catch (error) {
+      // AbortError means the visitor closed the share sheet.
+      if ((error as DOMException).name !== "AbortError") return copyUrl();
+    }
+  }
+
+  // window.open, unlike <a target="_blank">, gives the new page a handle to this tab unless noopener is set.
+  const openExternal = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
+
   // --- Action handlers ---
   const actions: Record<string, () => void> = {
     "theme-light": () => setTheme("light"),
     "theme-dark": () => setTheme("dark"),
     rickroll: rickroll,
 
-    "share-x": () => window.open(`https://x.com/intent/tweet?url=${encodeURIComponent(SITE_URL)}`, "_blank"),
+    "share-x": () => openExternal(`https://x.com/intent/tweet?url=${encodeURIComponent(SITE_URL)}`),
     "share-linkedin": () =>
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`, "_blank"),
+      openExternal(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`),
     "share-facebook": () =>
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`, "_blank"),
-    "share-whatsapp": () => window.open(`https://wa.me/?text=${encodeURIComponent(SITE_URL)}`, "_blank"),
-    "share-copy": () => {
-      navigator.clipboard.writeText(SITE_URL);
-    },
-    "share-other": () => {
-      if (navigator.share) {
-        navigator.share({ url: SITE_URL, title: "Tal Israeli's Portfolio" });
-      }
-    },
+      openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`),
+    "share-whatsapp": () => openExternal(`https://wa.me/?text=${encodeURIComponent(SITE_URL)}`),
+    "share-copy": () => void copyUrl(),
+    "share-other": () => void shareOther(),
 
-    "connect-email": () => window.open("mailto:contact@talisrae.li", "_blank"),
-    "connect-linkedin": () => window.open("https://www.linkedin.com/in/talisraeli/", "_blank"),
-    "connect-github": () => window.open("https://github.com/talisraeli", "_blank"),
-    "connect-x": () => window.open("https://x.com/talisraeli_", "_blank"),
+    // A mailto: link opens the mail app, so opening it in a new tab would only leave an empty tab behind.
+    "connect-email": () => (window.location.href = "mailto:contact@talisrae.li"),
+    "connect-linkedin": () => openExternal("https://www.linkedin.com/in/talisraeli/"),
+    "connect-github": () => openExternal("https://github.com/talisraeli"),
+    "connect-x": () => openExternal("https://x.com/talisraeli_"),
 
     "help-terms": () => (window.location.href = "/terms-of-service"),
     "help-privacy": () => (window.location.href = "/privacy-policy"),
     "help-cookies": () => (document.getElementById("cookies-dialog") as HTMLDialogElement)?.showModal(),
-    "help-github": () => window.open("https://github.com/talisraeli/talisrae.li", "_blank"),
+    "help-github": () => openExternal("https://github.com/talisraeli/talisrae.li"),
     "help-shortcuts": () => (document.getElementById("shortcuts-dialog") as HTMLDialogElement)?.showModal(),
     "help-about": () => (document.getElementById("about-dialog") as HTMLDialogElement)?.showModal(),
   };
@@ -169,6 +201,25 @@ import { menuBarData } from "./menuBarData";
       padding-inline-start: 0.5rem;
       cursor: default;
       white-space: nowrap;
+    }
+  }
+
+  .toast {
+    position: fixed;
+    inset-block-end: 1.5rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    z-index: 20;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--window-border);
+    border-radius: 0.25rem;
+    background: var(--window-bg);
+    color: var(--text-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-size: 0.85rem;
+
+    &[hidden] {
+      display: none;
     }
   }
 </style>
