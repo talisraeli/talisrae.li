@@ -1,3 +1,4 @@
 allowBuilds:
   "@parcel/watcher": true
-  sharp: set this to true or false
+  # sharp ships prebuilt binaries in its @img/sharp-* packages, so its install script doesn't need to run.
+  sharp: false
