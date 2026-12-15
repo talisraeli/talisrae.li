@@ -5,6 +5,9 @@ interface Props {
 }
 
 const { activeTab } = Astro.props;
+// Marks the tab's own page only. On a page under a tab, like a project page under Projects, the tab stays a link.
+const pathname = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const currentPage = (href: string) => (pathname === href ? "page" : undefined);
 ---
 
 <div class="tab-panel">
@@ -17,7 +20,7 @@ const { activeTab } = Astro.props;
         },
       ]}
     >
-      <a href="/">Home</a>
+      <a href="/" aria-current={currentPage("/")}>Home</a>
     </li>
     <li
       class:list={[
@@ -28,7 +31,7 @@ const { activeTab } = Astro.props;
         },
       ]}
     >
-      <a href="/education">Education</a>
+      <a href="/education" aria-current={currentPage("/education")}>Education</a>
     </li>
     <li
       class:list={[
@@ -39,7 +42,7 @@ const { activeTab } = Astro.props;
         },
       ]}
     >
-      <a href="/projects">Projects</a>
+      <a href="/projects" aria-current={currentPage("/projects")}>Projects</a>
     </li>
     <li
       class:list={[
@@ -49,7 +52,7 @@ const { activeTab } = Astro.props;
         },
       ]}
     >
-      <a href="/contact">Contact</a>
+      <a href="/contact" aria-current={currentPage("/contact")}>Contact</a>
     </li>
   </ul>
   <div class="tab-content-wrapper">
@@ -118,6 +121,9 @@ const { activeTab } = Astro.props;
         padding: calc(0.6rem + 2px) calc(1rem + 2px);
         border-block-end: none;
         transform: translateY(0);
+      }
+
+      a[aria-current="page"] {
         pointer-events: none;
       }
     }
