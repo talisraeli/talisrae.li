@@ -14,6 +14,9 @@ importers:
       '@astrojs/mdx':
         specifier: ^8.1.6
         version: 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(sass@1.108.2)(yaml@2.9.1))
+      '@fontsource/selawik':
+        specifier: 5.2.1
+        version: 5.2.1
       '@microsoft/clarity':
         specifier: ^1.0.2
         version: 1.0.2
@@ -317,6 +320,9 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource/selawik@5.2.1':
+    resolution: {integrity: sha512-1+jXx2C1S3jTI286XqhXL+6O/NTjtl5FP5iwpTPX3JGZcUoKr6VnPY2tMZUTwNNaP7g2gjqHIjA/pU0PvOYXOg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2143,6 +2149,8 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource/selawik@5.2.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

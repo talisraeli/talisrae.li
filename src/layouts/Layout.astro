@@ -1,4 +1,9 @@
 ---
+// Selawik is Microsoft's open replacement for Segoe UI, sized to match it. Windows keeps Segoe UI; iPads, Macs and
+// phones, which don't have it, get Selawik instead of falling back to Verdana or Geneva.
+import "@fontsource/selawik/400.css";
+import "@fontsource/selawik/600.css";
+import "@fontsource/selawik/700.css";
 import Header from "./header/Header.astro";
 import TabPanel from "./tabs/TabPanel.astro";
 import Footer from "./Footer.astro";
@@ -83,7 +88,7 @@ const ogImage = { src: "/og-cover.png", width: 1200, height: 630 };
     <!-- Apply saved theme before paint to prevent flash -->
     <!-- prettier-ignore -->
     <script is:inline>
-      (()=>{let e=null;try{e=localStorage.getItem("theme")}catch{}const t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",e||t)})();
+      (()=>{let e=null;try{e=localStorage.getItem("theme")}catch{/* storage blocked */}const t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",e||t)})();
     </script>
   </head>
   <body>
@@ -214,7 +219,7 @@ const ogImage = { src: "/og-cover.png", width: 1200, height: 630 };
     display: grid;
     place-items: center;
     font-size: 16px;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Selawik, Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
     overflow: hidden;
   }
