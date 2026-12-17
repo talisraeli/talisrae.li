@@ -145,8 +145,15 @@ const hasCheckboxes = items.some((item) => item !== "Divider" && item.type === "
       font-size: 0.8rem;
       padding: 0.2em 1em;
 
+      // Safari draws its disclosure arrow with ::-webkit-details-marker, not ::marker, so both are hidden.
+      list-style: none;
+
       &::marker {
         content: "";
+        display: none;
+      }
+
+      &::-webkit-details-marker {
         display: none;
       }
 
