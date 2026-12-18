@@ -33,6 +33,11 @@ import { menuBarData } from "./menuBarData";
 <script>
   const SITE_URL = "https://talisrae.li";
 
+  // window.gtag only exists once the visitor has allowed Google Analytics, so without consent this does nothing.
+  function trackEvent(name: string, params: Record<string, string>) {
+    window.gtag?.("event", name, params);
+  }
+
   // --- Theme management ---
   function setTheme(theme: string) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -61,6 +66,7 @@ import { menuBarData } from "./menuBarData";
 
   // --- Rickroll ---
   function rickroll() {
+    trackEvent("rickroll", { method: "menu" });
     const win = document.querySelector(".window") as HTMLElement | null;
     if (win && !win.classList.contains("rickrolled")) {
       win.classList.add("rickrolled");
@@ -86,6 +92,7 @@ import { menuBarData } from "./menuBarData";
   }
 
   async function copyUrl() {
+    trackEvent("share", { method: "copy_url", content_type: "website", item_id: SITE_URL });
     try {
       await navigator.clipboard.writeText(SITE_URL);
       showToast("Link copied");
@@ -95,6 +102,7 @@ import { menuBarData } from "./menuBarData";
   }
 
   async function shareOther() {
+    trackEvent("share", { method: "other", content_type: "website", item_id: SITE_URL });
     // Browsers without the Web Share API (like desktop Firefox) get the link copied instead.
     if (!("share" in navigator)) return copyUrl();
     try {
@@ -108,26 +116,39 @@ import { menuBarData } from "./menuBarData";
   // window.open, unlike <a target="_blank">, gives the new page a handle to this tab unless noopener is set.
   const openExternal = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
 
+  // Opens a share target and records which one was used.
+  const shareVia = (method: string, url: string) => {
+    trackEvent("share", { method, content_type: "website", item_id: SITE_URL });
+    openExternal(url);
+  };
+
+  // Opens (or navigates to) a social profile and records which one was visited.
+  const visitSocial = (network: string, url: string, sameTab = false) => {
+    trackEvent("social_link_click", { network, link_url: url, source: "menu" });
+    if (sameTab) window.location.href = url;
+    else openExternal(url);
+  };
+
   // --- Action handlers ---
   const actions: Record<string, () => void> = {
     "theme-light": () => setTheme("light"),
     "theme-dark": () => setTheme("dark"),
     rickroll: rickroll,
 
-    "share-x": () => openExternal(`https://x.com/intent/tweet?url=${encodeURIComponent(SITE_URL)}`),
+    "share-x": () => shareVia("x", `https://x.com/intent/tweet?url=${encodeURIComponent(SITE_URL)}`),
     "share-linkedin": () =>
-      openExternal(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`),
+      shareVia("linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`),
     "share-facebook": () =>
-      openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`),
-    "share-whatsapp": () => openExternal(`https://wa.me/?text=${encodeURIComponent(SITE_URL)}`),
+      shareVia("facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}`),
+    "share-whatsapp": () => shareVia("whatsapp", `https://wa.me/?text=${encodeURIComponent(SITE_URL)}`),
     "share-copy": () => void copyUrl(),
     "share-other": () => void shareOther(),
 
     // A mailto: link opens the mail app, so opening it in a new tab would only leave an empty tab behind.
-    "connect-email": () => (window.location.href = "mailto:contact@talisrae.li"),
-    "connect-linkedin": () => openExternal("https://www.linkedin.com/in/talisraeli/"),
-    "connect-github": () => openExternal("https://github.com/talisraeli"),
-    "connect-x": () => openExternal("https://x.com/talisraeli_"),
+    "connect-email": () => visitSocial("email", "mailto:contact@talisrae.li", true),
+    "connect-linkedin": () => visitSocial("linkedin", "https://www.linkedin.com/in/talisraeli/"),
+    "connect-github": () => visitSocial("github", "https://github.com/talisraeli"),
+    "connect-x": () => visitSocial("x", "https://x.com/talisraeli_"),
 
     "help-terms": () => (window.location.href = "/terms-of-service"),
     "help-privacy": () => (window.location.href = "/privacy-policy"),
@@ -136,6 +157,18 @@ import { menuBarData } from "./menuBarData";
     "help-shortcuts": () => (document.getElementById("shortcuts-dialog") as HTMLDialogElement)?.showModal(),
     "help-about": () => (document.getElementById("about-dialog") as HTMLDialogElement)?.showModal(),
   };
+
+  // Links on the page that opt in to tracking with data-track-event / data-track-* attributes.
+  document.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLElement>("[data-track-event]");
+    if (!link) return;
+    const { trackEvent: name, trackNetwork, trackFile } = link.dataset;
+    if (name === "resume_download") {
+      trackEvent(name, { file_name: trackFile ?? "resume", link_url: (link as HTMLAnchorElement).href });
+    } else if (name === "social_link_click") {
+      trackEvent(name, { network: trackNetwork ?? "", link_url: (link as HTMLAnchorElement).href, source: "page" });
+    }
+  });
 
   // Handle button clicks via event delegation
   document.addEventListener("click", (e) => {
